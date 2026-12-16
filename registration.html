@@ -1,101 +1,461 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration Form</title>
+    <title>Student Registration | Parul University</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            color-scheme: light;
+            --ink: #202536;
+            --muted: #737b8c;
+            --line: #e5e8ef;
+            --accent: #5b5bd6;
+            --accent-dark: #4646b8;
+            --surface: #ffffff;
+            --page: #f4f5fa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 48px 20px;
+            background: var(--page);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .page {
+            width: min(100%, 900px);
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 0 0 24px 4px;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border-radius: 13px;
+            background: var(--accent);
+            color: white;
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand-name {
+            margin: 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .01em;
+        }
+
+        .brand-subtitle {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .form-card {
+            overflow: hidden;
+            border: 1px solid #eaecf2;
+            border-radius: 20px;
+            background: var(--surface);
+            box-shadow: 0 18px 55px rgba(35, 43, 75, .07);
+        }
+
+        .form-header {
+            padding: 34px 42px 30px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .eyebrow {
+            margin: 0 0 9px;
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(25px, 4vw, 33px);
+            font-weight: 800;
+            letter-spacing: -.045em;
+        }
+
+        .intro {
+            margin: 9px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        form {
+            padding: 32px 42px 38px;
+        }
+
+        .section + .section {
+            margin-top: 34px;
+            padding-top: 30px;
+            border-top: 1px solid var(--line);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .section-number {
+            display: grid;
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            place-items: center;
+            border-radius: 9px;
+            background: #f0f0ff;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        h2 {
+            margin: 0;
+            font-family: 'Manrope', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -.02em;
+        }
+
+        .section-description {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px 20px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label,
+        .field-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #343b4d;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .required {
+            color: #d44b62;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            min-height: 45px;
+            padding: 11px 13px;
+            border: 1px solid #dfe3ec;
+            border-radius: 9px;
+            outline: none;
+            background: #fff;
+            color: var(--ink);
+            font: inherit;
+            font-size: 13px;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #a1a7b4;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(91, 91, 214, .11);
+        }
+
+        input[type="date"] {
+            color: #626b7c;
+        }
+
+        textarea {
+            min-height: 94px;
+            resize: vertical;
+        }
+
+        .radio-options {
+            display: flex;
+            min-height: 45px;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 22px;
+        }
+
+        .radio-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            color: #555e70;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .radio-option input {
+            width: 16px;
+            min-height: 16px;
+            height: 16px;
+            margin: 0;
+            accent-color: var(--accent);
+        }
+
+        .form-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--line);
+        }
+
+        .note {
+            max-width: 340px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            min-height: 43px;
+            padding: 0 19px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .18s ease, transform .18s ease, border-color .18s ease;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .reset-button {
+            border-color: var(--line);
+            background: white;
+            color: #60697a;
+        }
+
+        .reset-button:hover {
+            background: #f7f8fb;
+        }
+
+        .submit-button {
+            background: var(--accent);
+            color: white;
+        }
+
+        .submit-button:hover {
+            background: var(--accent-dark);
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 25px 13px;
+            }
+
+            .form-header {
+                padding: 27px 22px 24px;
+            }
+
+            form {
+                padding: 25px 22px 28px;
+            }
+
+            .fields {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .form-footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .actions {
+                display: grid;
+                grid-template-columns: 1fr 1.4fr;
+            }
+        }
+    </style>
 </head>
-
 <body>
+    <main class="page">
+        <header class="brand">
+            <div class="brand-mark">PU</div>
+            <div>
+                <p class="brand-name">PARUL UNIVERSITY</p>
+                <p class="brand-subtitle">Department of Computer Science &amp; Engineering</p>
+            </div>
+        </header>
 
-    <h1>Parul University</h1>
-    <h2>Student Registration Form</h2>
-    <p>Department of Computer Science & Engineering</p>
+        <section class="form-card">
+            <div class="form-header">
+                <p class="eyebrow">Student services</p>
+                <h1>Student Registration</h1>
+                <p class="intro">Fill in your details below to complete your registration. Fields marked with <span class="required">*</span> are required.</p>
+            </div>
 
-    <hr>
+            <form action="#" method="post">
+                <section class="section">
+                    <div class="section-heading">
+                        <span class="section-number">01</span>
+                        <div>
+                            <h2>Personal information</h2>
+                            <p class="section-description">A few details to identify you.</p>
+                        </div>
+                    </div>
 
-    <form action="#" method="post" enctype="multipart/form-data">
+                    <div class="fields">
+                        <div class="field">
+                            <label for="name">Full name <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name" required>
+                        </div>
 
-        <fieldset>
-            <legend>Personal Information</legend>
+                        <div class="field">
+                            <label for="enrollment">Enrollment number <span class="required">*</span></label>
+                            <input type="text" id="enrollment" name="enrollment" placeholder="Enter enrollment number" required>
+                        </div>
 
-            <label for="name">Full Name:</label>
-            <input type="text" id="name" name="name"
-                   placeholder="Enter full name" required>
+                        <div class="field">
+                            <label for="email">Email address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+                        </div>
 
-            <br><br>
+                        <div class="field">
+                            <label for="mobile">Mobile number <span class="required">*</span></label>
+                            <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" autocomplete="tel" required>
+                        </div>
 
-            <label for="enrollment">Enrollment Number:</label>
-            <input type="text" id="enrollment" name="enrollment"
-                   required>
+                        <div class="field">
+                            <label for="dob">Date of birth</label>
+                            <input type="date" id="dob" name="dob">
+                        </div>
 
-            <br><br>
+                        <div class="field">
+                            <span class="field-label">Gender</span>
+                            <div class="radio-options">
+                                <label class="radio-option" for="male"><input type="radio" id="male" name="gender" value="Male"> Male</label>
+                                <label class="radio-option" for="female"><input type="radio" id="female" name="gender" value="Female"> Female</label>
+                                <label class="radio-option" for="other"><input type="radio" id="other" name="gender" value="Other"> Other</label>
+                            </div>
+                        </div>
 
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
+                        <div class="field full">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address" placeholder="Enter your current address"></textarea>
+                        </div>
+                    </div>
+                </section>
 
-            <br><br>
+                <section class="section">
+                    <div class="section-heading">
+                        <span class="section-number">02</span>
+                        <div>
+                            <h2>Academic information</h2>
+                            <p class="section-description">Your current course and semester details.</p>
+                        </div>
+                    </div>
 
-            <label for="mobile">Mobile Number:</label>
-            <input type="tel" id="mobile" name="mobile"
-                   pattern="[0-9]{10}" maxlength="10" required>
+                    <div class="fields">
+                        <div class="field">
+                            <label for="branch">Branch <span class="required">*</span></label>
+                            <select id="branch" name="branch" required>
+                                <option value="">Select your branch</option>
+                                <option value="CSE">Computer Science &amp; Engineering</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="ECE">Electronics &amp; Communication</option>
+                                <option value="ME">Mechanical Engineering</option>
+                            </select>
+                        </div>
 
-            <br><br>
+                        <div class="field">
+                            <label for="semester">Semester</label>
+                            <select id="semester" name="semester">
+                                <option value="">Select semester</option>
+                                <option value="1">1st Semester</option>
+                                <option value="2">2nd Semester</option>
+                                <option value="3">3rd Semester</option>
+                                <option value="4">4th Semester</option>
+                                <option value="5">5th Semester</option>
+                                <option value="6" selected>6th Semester</option>
+                                <option value="7">7th Semester</option>
+                                <option value="8">8th Semester</option>
+                            </select>
+                        </div>
 
-            <label for="dob">Date of Birth:</label>
-            <input type="date" id="dob" name="dob">
+                        <div class="field">
+                            <label for="division">Division</label>
+                            <input type="text" id="division" name="division" placeholder="e.g. A">
+                        </div>
+                    </div>
+                </section>
 
-            <br><br>
-
-            <label>Gender:</label>
-
-            <input type="radio" id="male" name="gender" value="Male">
-            <label for="male">Male</label>
-
-            <input type="radio" id="female" name="gender" value="Female">
-            <label for="female">Female</label>
-
-            <input type="radio" id="other" name="gender" value="Other">
-            <label for="other">Other</label>
-
-            <br><br>
-
-            <label for="address">Address:</label><br>
-
-            <textarea id="address" name="address"
-                      rows="4" cols="40"></textarea>
-
-        </fieldset>
-
-        <br>
-
-        <fieldset>
-            <legend>Academic Information</legend>
-
-            <label for="branch">Branch:</label>
-
-            <select id="branch" name="branch" required>
-                <option value="">Select Branch</option>
-                <option value="CSE">CSE</option>
-                <option value="IT">IT</option>
-                <option value="ECE">ECE</option>
-                <option value="ME">Mechanical</option>
-            </select>
-
-            <br><br>
-
-            <label for="semester">Semester:</label>
-
-            <select id="semester" name="semester">
-                <option value="5">5th Semester</option>
-                <option value="6" selected>6th Semester</option>
-                <option value="7">7th Semester</option>
-                <option value="8">8th Semester</option>
-            </select>
-
-            <br><br>
-
-            <label for="division">Division:</label>
-            <input type="text" id="division" name="division"
-... (81 lines left)
+                <div class="form-footer">
+                    <p class="note">Please check your information before submitting. Make sure your email and mobile number are correct.</p>
+                    <div class="actions">
+                        <button class="reset-button" type="reset">Clear form</button>
+                        <button class="submit-button" type="submit">Submit registration</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
